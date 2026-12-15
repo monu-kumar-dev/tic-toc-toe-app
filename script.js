@@ -21,27 +21,23 @@ let start = 1;
 let xPosition = [];
 let yPosition = [];
 let gameOver = false;
-
-const moveNext = (cell) => {
-  if (start % 2 !== 0) {
-    cell.innerText = "X";
-    xPosition.push(Number(cell.id));
-  } else {
-    cell.innerText = "O";
-    yPosition.push(Number(cell.id));
-  }
-};
+let playerOWin = 0;
+let playerXWin = 0;
 
 const winningApproach = () => {
   for (let combination of win) {
     if (combination.every((id) => xPosition.includes(id))) {
       para.innerText = "X is Winner!";
+      playerXWin += 1;
+      winX.innerText = `Wins: ${playerXWin}`;
       gameOver = true;
       return true;
     }
 
     if (combination.every((id) => yPosition.includes(id))) {
       para.innerText = "O is Winner!";
+      playerOWin += 1;
+      winZero.innerText = `Wins: ${playerOWin}`;
       gameOver = true;
       return true;
     }
