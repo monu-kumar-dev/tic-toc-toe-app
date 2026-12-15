@@ -17,3 +17,22 @@ const win = [
   [2, 4, 6],
 ];
 
+let start = 1;
+
+const moveNext = (cell) => {
+  if (start % 2 !== 0) {
+    cell.innerText = "X";
+  } else {
+    cell.innerText = "O";
+  }
+
+  start++;
+};
+
+gameBoard.addEventListener("click", (e) => {
+  if (e.target.innerText !== "") {
+    return;
+  }
+
+  moveNext(e.target);
+});
