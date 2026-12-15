@@ -30,8 +30,6 @@ const moveNext = (cell) => {
     cell.innerText = "O";
     yPosition.push(Number(cell.id));
   }
-
-  start++;
 };
 
 const winningApproach = () => {
@@ -52,6 +50,13 @@ const winningApproach = () => {
   return false;
 };
 
+const drawApproach = () => {
+  if (xPosition.length + yPosition.length === 9) {
+    para.innerText = "Match is Draw!";
+    gameOver = true;
+  }
+};
+
 gameBoard.addEventListener("click", (e) => {
   if (e.target.innerText !== "") {
     return;
@@ -61,5 +66,13 @@ gameBoard.addEventListener("click", (e) => {
     return;
   }
   moveNext(e.target);
-  winningApproach();
+
+  if (winningApproach()) {
+    return;
+  }
+  drawApproach();
+
+  if (gameOver === false) {
+    start += 1;
+  }
 });
