@@ -96,3 +96,13 @@ const resetWinScores = () => {
   winZero.innerText = "Wins: 0";
   winX.innerText = "Wins: 0";
 };
+
+const resetGameState = () => {
+  start = 1;
+  xPosition = [];
+  yPosition = [];
+  gameOver = false;
+
+  resetBoard();
+  para.innerText = "Player X's Turn";
+};
