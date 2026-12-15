@@ -24,6 +24,16 @@ let gameOver = false;
 let playerOWin = 0;
 let playerXWin = 0;
 
+const moveNext = (cell) => {
+  if (start % 2 !== 0) {
+    cell.innerText = "X";
+    xPosition.push(Number(cell.id));
+  } else {
+    cell.innerText = "O";
+    yPosition.push(Number(cell.id));
+  }
+};
+
 const winningApproach = () => {
   for (let combination of win) {
     if (combination.every((id) => xPosition.includes(id))) {
