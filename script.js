@@ -106,3 +106,15 @@ const resetGameState = () => {
   resetBoard();
   para.innerText = "Player X's Turn";
 };
+
+const resetGame = () => {
+  resetGameState();
+  resetWinScores();
+};
+
+const newGameHandler = () => {
+  resetGameState();
+};
+
+resetButton.addEventListener("click", resetGame);
+newGame.addEventListener("click", newGameHandler);
