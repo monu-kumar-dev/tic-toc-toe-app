@@ -20,6 +20,7 @@ const win = [
 let start = 1;
 let xPosition = [];
 let yPosition = [];
+let gameOver = false;
 
 const moveNext = (cell) => {
   if (start % 2 !== 0) {
@@ -37,11 +38,13 @@ const winningApproach = () => {
   for (let combination of win) {
     if (combination.every((id) => xPosition.includes(id))) {
       para.innerText = "X is Winner!";
+      gameOver = true;
       return true;
     }
 
     if (combination.every((id) => yPosition.includes(id))) {
       para.innerText = "O is Winner!";
+      gameOver = true;
       return true;
     }
   }
@@ -54,6 +57,9 @@ gameBoard.addEventListener("click", (e) => {
     return;
   }
 
+  if (gameOver === true) {
+    return;
+  }
   moveNext(e.target);
   winningApproach();
 });
