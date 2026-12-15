@@ -33,10 +33,27 @@ const moveNext = (cell) => {
   start++;
 };
 
+const winningApproach = () => {
+  for (let combination of win) {
+    if (combination.every((id) => xPosition.includes(id))) {
+      para.innerText = "X is Winner!";
+      return true;
+    }
+
+    if (combination.every((id) => yPosition.includes(id))) {
+      para.innerText = "O is Winner!";
+      return true;
+    }
+  }
+
+  return false;
+};
+
 gameBoard.addEventListener("click", (e) => {
   if (e.target.innerText !== "") {
     return;
   }
 
   moveNext(e.target);
+  winningApproach();
 });
