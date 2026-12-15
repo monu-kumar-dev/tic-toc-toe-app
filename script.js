@@ -82,3 +82,17 @@ gameBoard.addEventListener("click", (e) => {
     start += 1;
   }
 });
+
+const resetBoard = () => {
+  cells.forEach((cell) => {
+    cell.innerText = "";
+  });
+};
+
+const resetWinScores = () => {
+  playerOWin = 0;
+  playerXWin = 0;
+
+  winZero.innerText = "Wins: 0";
+  winX.innerText = "Wins: 0";
+};
