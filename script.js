@@ -18,12 +18,16 @@ const win = [
 ];
 
 let start = 1;
+let xPosition = [];
+let yPosition = [];
 
 const moveNext = (cell) => {
   if (start % 2 !== 0) {
     cell.innerText = "X";
+    xPosition.push(Number(cell.id));
   } else {
     cell.innerText = "O";
+    yPosition.push(Number(cell.id));
   }
 
   start++;
