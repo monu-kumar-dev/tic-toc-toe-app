@@ -17,21 +17,36 @@ const win = [
   [2, 4, 6],
 ];
 
-let start = 1;
+// let start = 1;
 let xPosition = [];
 let yPosition = [];
 let gameOver = false;
 let playerOWin = 0;
 let playerXWin = 0;
+const totalCells = 9;
 
-const moveNext = (cell) => {
-  if (start % 2 !== 0) {
-    cell.innerText = "X";
-    xPosition.push(Number(cell.id));
+// const moveNext = (cell) => {
+//   if (start % 2 !== 0) {
+//     cell.innerText = "X";
+//     xPosition.push(Number(cell.id));
+//   } else {
+//     cell.innerText = "O";
+//     yPosition.push(Number(cell.id));
+//   }
+// };
+
+let isXTurn = true;
+
+const moveNext = (clickedCell) => {
+  if (isXTurn) {
+    clickedCell.innerText = "X";
+    xPosition.push(Number(clickedCell.id));
   } else {
-    cell.innerText = "O";
-    yPosition.push(Number(cell.id));
+    clickedCell.innerText = "O";
+    yPosition.push(Number(clickedCell.id));
   }
+
+  isXTurn = !isXTurn;
 };
 
 const winningApproach = () => {
@@ -57,30 +72,32 @@ const winningApproach = () => {
 };
 
 const drawApproach = () => {
-  if (xPosition.length + yPosition.length === 9) {
+  if (xPosition.length + yPosition.length === totalCells) {
     para.innerText = "Match is Draw!";
     gameOver = true;
   }
 };
 
-gameBoard.addEventListener("click", (e) => {
-  if (e.target.innerText !== "") {
+gameBoard.addEventListener("click", (event) => {
+  const clickedCell = event.target;
+
+  if (clickedCell.innerText !== "") {
     return;
   }
 
-  if (gameOver === true) {
+  if (gameOver) {
     return;
   }
-  moveNext(e.target);
+  moveNext(clickedCell);
 
   if (winningApproach()) {
     return;
   }
   drawApproach();
 
-  if (gameOver === false) {
-    start += 1;
-  }
+  // if (gameOver === false) {
+  //   start += 1;
+  // }
 });
 
 const resetBoard = () => {
@@ -98,7 +115,8 @@ const resetWinScores = () => {
 };
 
 const resetGameState = () => {
-  start = 1;
+  // start = 1;
+  isXTurn = true;
   xPosition = [];
   yPosition = [];
   gameOver = false;
